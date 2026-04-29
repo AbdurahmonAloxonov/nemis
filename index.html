@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeutschWelt — Nemis tili</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==================== SIDEBAR ==================== -->
+<nav class="sidebar" id="sidebar">
+  <div class="logo">Deutsch<em>Welt</em></div>
+  <div class="logo-flag">🇩🇪 Nemis tili o'rganish</div>
+
+  <div class="nav-section">Asosiy</div>
+  <div class="nav-item active" onclick="nav('dashboard',this)">
+    <span class="nav-icon">📊</span>Dashboard
+  </div>
+  <div class="nav-item" onclick="nav('lessons',this)">
+    <span class="nav-icon">📚</span>Darslar
+  </div>
+  <div class="nav-item" onclick="nav('flashcards',this)">
+    <span class="nav-icon">🃏</span>Flashcardlar
+  </div>
+
+  <div class="nav-section">Mashq</div>
+  <div class="nav-item" onclick="nav('grammar',this)">
+    <span class="nav-icon">📝</span>Grammatika
+  </div>
+  <div class="nav-item" onclick="nav('games',this)">
+    <span class="nav-icon">🎮</span>O'yinlar
+  </div>
+
+  <div class="nav-section">Ma'lumotnoma</div>
+  <div class="nav-item" onclick="nav('dictionary',this)">
+    <span class="nav-icon">📖</span>Lug'at
+  </div>
+  <div class="nav-item" onclick="nav('alphabet',this)">
+    <span class="nav-icon">🔤</span>Alfavit
+  </div>
+  <div class="nav-item" onclick="nav('settings',this)">
+    <span class="nav-icon">⚙️</span>Sozlamalar
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="xp-box">
+      <div class="xp-row">
+        <span class="xp-lbl" id="lvlLabel">A1 daraja</span>
+        <span class="xp-val" id="xpVal">0 XP</span>
+      </div>
+      <div class="xp-bar">
+        <div class="xp-fill" id="xpFill" style="width:0%"></div>
+      </div>
+      <div class="streak-row">
+        <span class="streak-icon">🔥</span>
+        <span class="streak-text">Streak:</span>
+        <span class="streak-num" id="streakNum">0</span>
+        <span class="streak-text">kun</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== MAIN ==================== -->
+<main class="main">
+
+  <!-- ========== DASHBOARD ========== -->
+  <div class="page active" id="page-dashboard">
+    <div class="ph">
+      <div class="ph-title" id="welcomeTitle">Xush kelibsiz! 👋</div>
+      <div class="ph-sub">Bugun ham o'rganish davom etadi</div>
+    </div>
+    <div class="welcome-banner">
+      <div class="welcome-name" id="wName">O'quvchi</div>
+      <div class="welcome-sub">Davom eting — har kun biroz o'rganish katta natijalarga olib keladi</div>
+      <div class="welcome-badges">
+        <div class="w-badge">🔥 <span id="wStreak">0</span> kunlik streak</div>
+        <div class="w-badge">⭐ <span id="wXP">0</span> XP</div>
+        <div class="w-badge">📚 <span id="wWords">0</span> so'z o'rganildi</div>
+        <div class="w-badge">✅ <span id="wGram">0</span>% grammatika</div>
+      </div>
+    </div>
+    <div class="g4" style="margin-bottom:24px">
+      <div class="stat">
+        <div class="stat-lbl">Jami so'zlar</div>
+        <div class="stat-val g" id="dWords">0</div>
+        <div class="stat-note up">Bugun +<span id="dToday">0</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-lbl">Grammatika</div>
+        <div class="stat-val t" id="dGram">0%</div>
+        <div class="stat-note">To'g'ri javoblar</div>
+      </div>
+      <div class="stat">
+        <div class="stat-lbl">O'yin rekord</div>
+        <div class="stat-val p" id="dGame">0</div>
+        <div class="stat-note">Ball</div>
+      </div>
+      <div class="stat">
+        <div class="stat-lbl">Daraja</div>
+        <div class="stat-val" style="color:var(--text)" id="dLevel">A1</div>
+        <div class="stat-note">Joriy daraja</div>
+      </div>
+    </div>
+    <div class="g2" style="margin-bottom:24px">
+      <div class="card">
+        <div class="stitle">Daraja progressi</div>
+        <div class="prog-wrap">
+          <div class="prog-head"><span class="prog-name">A1</span><span class="prog-pct" id="pa1">0%</span></div>
+          <div class="prog-bar"><div class="prog-fill pf-green" id="fpa1" style="width:0%"></div></div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-head"><span class="prog-name">A2</span><span class="prog-pct" id="pa2" style="color:var(--blue)">0%</span></div>
+          <div class="prog-bar"><div class="prog-fill pf-teal" id="fpa2" style="width:0%"></div></div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-head"><span class="prog-name">B1</span><span class="prog-pct" id="pb1" style="color:var(--purple)">0%</span></div>
+          <div class="prog-bar"><div class="prog-fill pf-purple" id="fpb1" style="width:0%"></div></div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-head"><span class="prog-name">B2</span><span class="prog-pct" id="pb2">0%</span></div>
+          <div class="prog-bar"><div class="prog-fill pf-gold" id="fpb2" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stitle">Haftalik faollik</div>
+        <div class="bar-chart" id="weekChart"></div>
+      </div>
+    </div>
+    <div class="stitle">Yutuqlar</div>
+    <div class="ach-grid" id="achGrid"></div>
+  </div>
+
+  <!-- ========== LESSONS ========== -->
+  <div class="page" id="page-lessons">
+    <div class="ph">
+      <div class="ph-title">Darslar 📚</div>
+      <div class="ph-sub">Mavzu bo'yicha o'rganing</div>
+    </div>
+    <div class="lesson-grid" id="lessonGrid"></div>
+    <div class="modal-overlay" id="lessonModal" style="display:none"
+         onclick="if(event.target===this)closeLessonModal()">
+      <div class="modal">
+        <span class="modal-close" onclick="closeLessonModal()">✕</span>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="vocab-list" id="modalVocab"></div>
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-gold" onclick="learnLesson()">✓ O'rgandim</button>
+          <button class="btn" onclick="practiceLesson()">🃏 Flashcard bilan mashq qil</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FLASHCARDS ========== -->
+  <div class="page" id="page-flashcards">
+    <div class="ph">
+      <div class="ph-title">Flashcardlar 🃏</div>
+      <div class="ph-sub">Kartani bosib ag'daring</div>
+    </div>
+    <div class="level-bar">
+      <button class="lvl-btn active" onclick="flvl('all',this)">Barchasi</button>
+      <button class="lvl-btn" onclick="flvl('A1',this)">A1</button>
+      <button class="lvl-btn" onclick="flvl('A2',this)">A2</button>
+      <button class="lvl-btn" onclick="flvl('B1',this)">B1</button>
+      <button class="lvl-btn" onclick="flvl('B2',this)">B2</button>
+    </div>
+    <div class="flash-area">
+      <div class="fp-bar"><div class="fp-fill" id="fpFill" style="width:0%"></div></div>
+      <div class="flash-card" id="fCard" onclick="flipFlash()">
+        <div class="flash-inner">
+          <div class="flash-face flash-front">
+            <div class="flash-lbl" id="fLvl">A1</div>
+            <div class="flash-word" id="fWord">Hallo</div>
+            <div class="flash-pos" id="fPos">Undov so'z</div>
+            <div class="flash-tap">👆 bosing</div>
+          </div>
+          <div class="flash-face flash-back">
+            <div class="flash-lbl" id="fLvl2">A1</div>
+            <div class="flash-transl" id="fTransl">Salom</div>
+            <div class="flash-ex" id="fEx">Namuna gap</div>
+          </div>
+        </div>
+      </div>
+      <div class="flash-nav">
+        <button class="btn btn-red" onclick="markFlash(false)">✗ Bilmadim</button>
+        <span class="flash-ctr" id="fCtr">1 / 1</span>
+        <button class="btn btn-green" onclick="markFlash(true)">✓ Bildim</button>
+      </div>
+      <div class="flash-stats">
+        <span>✓ Bildim: <strong id="fKnown" style="color:var(--green)">0</strong></span>
+        <span>✗ Bilmadim: <strong id="fUnknown" style="color:var(--red)">0</strong></span>
+        <span>📊 Jami: <strong id="fTotal" style="color:var(--gold)">0</strong></span>
+      </div>
+      <button class="btn btn-outline-gold" onclick="shuffleFlash()">🔀 Aralаshtirish</button>
+    </div>
+  </div>
+
+  <!-- ========== GRAMMAR ========== -->
+  <div class="page" id="page-grammar">
+    <div class="ph">
+      <div class="ph-title">Grammatika trenajyori 📝</div>
+      <div class="ph-sub">To'g'ri variantni tanlang</div>
+    </div>
+    <div class="gram-layout">
+      <div class="quiz-box" id="quizBox">
+        <div class="quiz-top">
+          <span class="tag tag-a1" id="qLvl">A1</span>
+          <span class="quiz-num" id="qNum">1 / 20</span>
+        </div>
+        <div class="q-progress"><div class="q-prog-fill" id="qPF" style="width:5%"></div></div>
+        <div class="q-question" id="qQ"></div>
+        <div class="q-hint" id="qH"></div>
+        <div class="options" id="qOpts"></div>
+        <div class="feedback" id="qFB"></div>
+        <button class="next-btn" id="qNext" onclick="nextQ()">Keyingi →</button>
+      </div>
+      <div class="gram-side">
+        <div class="card-sm" style="text-align:center">
+          <div class="score-ring">
+            <div class="ring-num" id="gCor">0</div>
+            <div class="ring-den" id="gDen">/ 0</div>
+          </div>
+          <div style="font-size:13px;color:var(--text3)">To'g'ri javoblar</div>
+          <div style="margin-top:8px;font-family:'Syne',sans-serif;font-size:18px;font-weight:600;color:var(--gold)" id="gPct">0%</div>
+        </div>
+        <div class="card-sm">
+          <div class="stitle">So'nggi javoblar</div>
+          <div class="hist-list" id="qHist"></div>
+        </div>
+        <button class="btn btn-outline-gold" style="width:100%" onclick="restartGram()">🔄 Qayta boshlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== GAMES ========== -->
+  <div class="page" id="page-games">
+    <div class="ph">
+      <div class="ph-title">O'yinlar 🎮</div>
+      <div class="ph-sub">O'yin orqali o'rganish</div>
+    </div>
+    <div class="game-tabs">
+      <button class="gtab active" onclick="switchGame('match',this)">🔗 Juftlash</button>
+      <button class="gtab" onclick="switchGame('fill',this)">✏️ Bo'sh to'ldirish</button>
+      <button class="gtab" onclick="switchGame('scramble',this)">🔀 So'z yig'ish</button>
+    </div>
+
+    <!-- MATCH -->
+    <div id="gMatch">
+      <div class="gscore-bar">
+        <div><div class="gscore-lbl">Ball</div><div class="gscore-val" id="mScore">0</div></div>
+        <div><div class="gscore-lbl">Juftlar</div><div class="gscore-val" id="mPairs" style="color:var(--teal)">0/8</div></div>
+        <div><div class="gscore-lbl">Urinish</div><div class="gscore-val" id="mTries" style="color:var(--text2)">0</div></div>
+        <button class="btn" style="margin-left:auto" onclick="initMatch()">🔄 Yangi</button>
+      </div>
+      <div class="match-grid" id="matchGrid"></div>
+    </div>
+
+    <!-- FILL -->
+    <div id="gFill" style="display:none">
+      <div class="gscore-bar">
+        <div><div class="gscore-lbl">Ball</div><div class="gscore-val" id="fiScore">0</div></div>
+        <div><div class="gscore-lbl">Savol</div><div class="gscore-val" id="fiNum" style="color:var(--teal)">1/12</div></div>
+        <button class="btn" style="margin-left:auto" onclick="initFill()">🔄 Yangi</button>
+      </div>
+      <div class="fill-box">
+        <div style="font-size:11px;color:var(--text3);letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px" id="fiLvl">A1</div>
+        <div class="fill-sent" id="fiSent"></div>
+        <input type="text" class="fill-inp" id="fiInp"
+               placeholder="Javob yozing..."
+               onkeydown="if(event.key==='Enter')checkFill()">
+        <button class="btn btn-gold" onclick="checkFill()">Tekshirish</button>
+        <div class="fill-fb" id="fiFB"></div>
+      </div>
+      <button class="btn btn-gold" id="fiNextBtn" onclick="nextFill()" style="display:none">Keyingisi →</button>
+    </div>
+
+    <!-- SCRAMBLE -->
+    <div id="gScramble" style="display:none">
+      <div class="gscore-bar">
+        <div><div class="gscore-lbl">Ball</div><div class="gscore-val" id="scScore">0</div></div>
+        <div><div class="gscore-lbl">Savol</div><div class="gscore-val" id="scNum" style="color:var(--teal)">1/15</div></div>
+        <button class="btn" style="margin-left:auto" onclick="initScramble()">🔄 Yangi</button>
+      </div>
+      <div class="scram-box">
+        <div class="scram-title">Bu so'zni nemischa yig'ing:</div>
+        <div class="scram-hint" id="scHint"></div>
+        <div class="scram-answer" id="scAnswer"></div>
+        <div class="scram-letters" id="scLetters"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-gold" onclick="checkScramble()">Tekshirish</button>
+          <button class="btn" onclick="clearScramble()">🗑 Tozalash</button>
+          <button class="btn" onclick="hintScramble()">💡 Maslahat</button>
+        </div>
+        <div class="fill-fb" id="scFB" style="margin-top:14px"></div>
+      </div>
+      <button class="btn btn-gold" id="scNextBtn" onclick="nextScramble()" style="display:none">Keyingisi →</button>
+    </div>
+  </div>
+
+  <!-- ========== DICTIONARY ========== -->
+  <div class="page" id="page-dictionary">
+    <div class="ph">
+      <div class="ph-title">Lug'at 📖</div>
+      <div class="ph-sub">100+ so'z — qidiring, o'rganing</div>
+    </div>
+    <div class="dict-search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="dict-search" id="dictSearch"
+             placeholder="Nemischa yoki o'zbekcha qidiring..."
+             oninput="searchDict()">
+    </div>
+    <div class="dict-filters">
+      <button class="df-btn active" onclick="dfilt('all',this)">Barchasi</button>
+      <button class="df-btn" onclick="dfilt('A1',this)">A1</button>
+      <button class="df-btn" onclick="dfilt('A2',this)">A2</button>
+      <button class="df-btn" onclick="dfilt('B1',this)">B1</button>
+      <button class="df-btn" onclick="dfilt('B2',this)">B2</button>
+      <button class="df-btn" onclick="dfilt(&quot;fe\'l&quot;,this)">Fe'l</button>
+      <button class="df-btn" onclick="dfilt('ot',this)">Ot</button>
+      <button class="df-btn" onclick="dfilt('sifat',this)">Sifat</button>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="dict-table" id="dictTable">
+        <thead>
+          <tr>
+            <th>Nemischa</th>
+            <th>O'zbekcha</th>
+            <th>Tur</th>
+            <th>Daraja</th>
+            <th>Misol</th>
+          </tr>
+        </thead>
+        <tbody id="dictBody"></tbody>
+      </table>
+      <div class="no-results" id="noResults" style="display:none">Hech narsa topilmadi 🔍</div>
+    </div>
+  </div>
+
+  <!-- ========== ALPHABET ========== -->
+  <div class="page" id="page-alphabet">
+    <div class="ph">
+      <div class="ph-title">Nemis alfaviti 🔤</div>
+      <div class="ph-sub">Harflar va talaffuz</div>
+    </div>
+    <div class="alpha-detail" id="alphaDetail"></div>
+    <div class="alpha-grid" id="alphaGrid"></div>
+    <div class="card" style="margin-top:24px">
+      <div class="stitle">Maxsus nemis harflari (Umlaute)</div>
+      <div class="g3" id="umlautGrid"></div>
+    </div>
+  </div>
+
+  <!-- ========== SETTINGS ========== -->
+  <div class="page" id="page-settings">
+    <div class="ph">
+      <div class="ph-title">Sozlamalar ⚙️</div>
+      <div class="ph-sub">Shaxsiy preferences</div>
+    </div>
+    <div class="set-section">
+      <div class="stitle">Profil</div>
+      <div class="card-sm" style="margin-bottom:8px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="width:56px;height:56px;border-radius:50%;background:var(--gold-dim2);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:24px">👤</div>
+          <div>
+            <div style="font-size:13px;color:var(--text3);margin-bottom:4px">Foydalanuvchi nomi</div>
+            <input id="nameInput" type="text" placeholder="Ismingiz..."
+              style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:7px 12px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;width:220px"
+              oninput="saveName()">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="set-section">
+      <div class="stitle">Kunlik maqsad</div>
+      <div class="set-item">
+        <div>
+          <div class="set-label">Kunlik so'z maqsadi</div>
+          <div class="set-desc">Har kuni o'rganmoqchi bo'lgan so'zlar soni</div>
+        </div>
+        <select class="set-select" id="goalSelect" onchange="saveGoal()">
+          <option value="5">5 so'z</option>
+          <option value="10" selected>10 so'z</option>
+          <option value="20">20 so'z</option>
+          <option value="30">30 so'z</option>
+        </select>
+      </div>
+      <div class="set-item">
+        <div>
+          <div class="set-label">Daraja ko'rsatish</div>
+          <div class="set-desc">Flashcardda darajani ko'rsatish</div>
+        </div>
+        <div class="toggle on" id="togLevel" onclick="toggleSetting('showLevel',this)"></div>
+      </div>
+      <div class="set-item">
+        <div>
+          <div class="set-label">Misollarni ko'rsatish</div>
+          <div class="set-desc">Flashcardda misol gaplarni ko'rsatish</div>
+        </div>
+        <div class="toggle on" id="togEx" onclick="toggleSetting('showEx',this)"></div>
+      </div>
+    </div>
+    <div class="set-section">
+      <div class="stitle">Ma'lumotlar</div>
+      <div class="set-item">
+        <div>
+          <div class="set-label">Progressni saqlash</div>
+          <div class="set-desc">Barcha progress localStorage ga saqlanadi</div>
+        </div>
+        <span style="font-size:12px;color:var(--green)">✓ Yoqilgan</span>
+      </div>
+      <div class="set-item" style="flex-direction:column;align-items:flex-start;gap:10px">
+        <div>
+          <div class="set-label" style="color:var(--red)">Progressni o'chirish</div>
+          <div class="set-desc">Barcha statistika va progress sifirlanadi</div>
+        </div>
+        <button class="danger-btn" onclick="resetAll()">⚠️ Hammasi o'chirish</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
